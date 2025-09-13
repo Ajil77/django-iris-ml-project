@@ -1,0 +1,126 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Iris Flower Indicator - Dashboard</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+</head>
+<body class="bg-light">
+
+  <div class="container py-5">
+    <div class="card shadow-lg rounded-4 mx-auto" style="max-width: 700px;">
+      <div class="card-body">
+
+        <!-- Heading -->
+        <h2 class="text-center text-primary fw-bold mb-4">
+          IRIS FLOWER INDICATOR
+        </h2>
+
+        <h4 class="text-center text-dark mb-5">
+          Iris Flower Prediction
+        </h4>
+
+        <!-- Form -->
+        <form method="POST" action="{% url 'prediction_result' %}" id="predictionForm">
+          {% csrf_token %}
+
+          <!-- Petal Length -->
+          <div class="mb-4">
+            <label for="petalLength" class="form-label fw-semibold">Petal Length:
+              <span id="petalLengthVal" class="text-primary fw-bold">5</span> cm
+            </label>
+            <input type="range" class="form-range" min="0" max="10" step="0.1"
+                   id="petalLength" name="petal_length" value="5"/>
+            <div class="d-flex justify-content-between small text-muted">
+              <span>0</span><span>10</span>
+            </div>
+          </div>
+
+          <!-- Petal Width -->
+          <div class="mb-4">
+            <label for="petalWidth" class="form-label fw-semibold">Petal Width:
+              <span id="petalWidthVal" class="text-success fw-bold">5</span> cm
+            </label>
+            <input type="range" class="form-range" min="0" max="10" step="0.1"
+                   id="petalWidth" name="petal_width" value="5"/>
+            <div class="d-flex justify-content-between small text-muted">
+              <span>0</span><span>10</span>
+            </div>
+          </div>
+
+          <!-- Sepal Length -->
+          <div class="mb-4">
+            <label for="sepalLength" class="form-label fw-semibold">Sepal Length:
+              <span id="sepalLengthVal" class="text-warning fw-bold">5</span> cm
+            </label>
+            <input type="range" class="form-range" min="0" max="10" step="0.1"
+                   id="sepalLength" name="sepal_length" value="5"/>
+            <div class="d-flex justify-content-between small text-muted">
+              <span>0</span><span>10</span>
+            </div>
+          </div>
+
+          <!-- Sepal Width -->
+          <div class="mb-4">
+            <label for="sepalWidth" class="form-label fw-semibold">Sepal Width:
+              <span id="sepalWidthVal" class="text-danger fw-bold">5</span> cm
+            </label>
+            <input type="range" class="form-range" min="0" max="10" step="0.1"
+                   id="sepalWidth" name="sepal_width" value="5"/>
+            <div class="d-flex justify-content-between small text-muted">
+              <span>0</span><span>10</span>
+            </div>
+          </div>
+
+          <!-- Buttons -->
+          <div class="text-center">
+            <button type="submit" class="btn btn-primary btn-lg">Predict</button>
+            <button type="button" id="resetBtn" class="btn btn-danger btn-lg">RESET</button>
+          </div>
+        </form>
+
+        <form method="post" action="{% url 'logout' %}" class="mt-3 text-center">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-secondary">Logout</button>
+        </form>
+      
+        {% if prediction %}
+        <div class="alert alert-info mt-4 text-center">
+          <strong>Prediction:</strong> {{ prediction }}
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- JS for live slider values + reset -->
+  <script>
+    const sliders = [
+      {id: "petalLength", valId: "petalLengthVal", defaultVal: 5},
+      {id: "petalWidth", valId: "petalWidthVal", defaultVal: 5},
+      {id: "sepalLength", valId: "sepalLengthVal", defaultVal: 5},
+      {id: "sepalWidth", valId: "sepalWidthVal", defaultVal: 5}
+    ];
+
+    sliders.forEach(s => {
+      const slider = document.getElementById(s.id);
+      const val = document.getElementById(s.valId);
+      slider.addEventListener("input", () => val.textContent = slider.value);
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      sliders.forEach(s => {
+        document.getElementById(s.id).value = s.defaultVal;
+        document.getElementById(s.valId).textContent = s.defaultVal;
+      });
+    });
+  </script>
+</body>
+</html>
